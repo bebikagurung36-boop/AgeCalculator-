@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎂 Free Age Calculator | Calculate Your Exact Age</title>
+<meta name="description" content="Free Age Calculator – Find your exact age in years, months, and days. Fast, accurate, and easy to use!">
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f9; /* light background */
+    color: #333;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+  }
+
+  input[type="date"] {
+    padding: 10px;
+    width: 100%;
+    max-width: 300px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+
+  button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: #28a745;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  button:hover {
+    background-color: #218838;
+  }
+
+  #result {
+    margin-top: 15px;
+    font-size: 18px;
+  }
+
+  .ad-space, .native-ad {
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .faq {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 30px;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 14px;
+  }
+
+  footer a {
+    color: #007bff;
+    text-decoration: none;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>🎂 Free Age Calculator</h1>
+
+<label>Enter your Date of Birth:</label>
+<input type="date" id="dob" max="">
+<button onclick="calculateAge()">Calculate Age</button>
+
+<p id="result"></p>
+<div id="loading" style="display:none;">Calculating...</div>
+<button id="copyBtn" style="display:none;">Copy Result</button>
+
+<!-- 🔹 Banner Ad -->
+<div class="ad-space">
+<script type="text/javascript">
+  atOptions = {
+    'key' : 'a6ea221da918cbddd4ca307fe72255d0',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/a6ea221da918cbddd4ca307fe72255d0/invoke.js"></script> 
+</div>
+
+<!-- 🔹 Native Ad -->
+<div class="native-ad">
+<script async="async" data-cfasync="false" src="//pl27985443.effectivegatecpm.com/d1f89e349f0138e242199b331b6544ec/invoke.js"></script>
+<div id="container-d1f89e349f0138e242199b331b6544ec"></div>
+</div>
+
+<div class="faq">
+  <h2>Frequently Asked Questions</h2>
+  <p><strong>How does the age calculator work?</strong> It calculates your exact age by comparing your birth date with today’s date, considering leap years and month lengths.</p>
+  <p><strong>Why calculate age precisely?</strong> Useful for visa forms, school admissions, job applications, medical records, and retirement planning.</p>
+  <p><strong>Is this calculator accurate?</strong> Yes, it calculates exact age down to days using real calendar data.</p>
+  <p><strong>Can I use it for free?</strong> Absolutely! This tool is completely free and works instantly online.</p>
+</div>
+
+<footer>© 2025 MyAgeCalculator | <a href="privacy.html">Privacy Policy</a></footer>
+
+<script>
+  // Set max date to today
+  document.getElementById('dob').max = new Date().toISOString().split('T')[0];
+
+  function calculateAge() {
+    const dobInput = document.getElementById('dob');
+    const dob = new Date(dobInput.value);
+    const resultDiv = document.getElementById('result');
+    const loading = document.getElementById('loading');
+    const copyBtn = document.getElementById('copyBtn');
+
+    if (!dob.getTime()) {
+      alert("Please enter your date of birth.");
+      return;
+    }
+
+    if (dob > new Date()) {
+      alert("Birth date cannot be in the future.");
+      return;
+    }
+
+    // Show loading
+    loading.style.display = 'block';
+    resultDiv.innerText = '';
+    copyBtn.style.display = 'none';
+
+    setTimeout(() => { // simulate loading
+      loading.style.display = 'none';
+
+      const today = new Date();
+      let years = today.getFullYear() - dob.getFullYear();
+      let months = today.getMonth() - dob.getMonth();
+      let days = today.getDate() - dob.getDate();
+
+      if (days < 0) {
+        months--;
+        days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+      }
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+
+      const resultText = `You are ${years} years, ${months} months, and ${days} days old.`;
+      resultDiv.innerHTML = `<strong>${resultText}</strong>`;
+
+      // Show copy button
+      copyBtn.style.display = 'inline-block';
+      copyBtn.onclick = () => {
+        navigator.clipboard.writeText(resultText);
+        alert("Result copied to clipboard!");
+      };
+    }, 500); // half-second loading
+  }
+</script>
+
+</body>
+</html>
